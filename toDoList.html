@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do List</title>
+</head>
+<style>
+    body{
+        font-family: 'Courier New', Courier, monospace;
+        margin: 10px;
+    }
+
+    .todo-grid, .listElement{
+        display: grid;
+        grid-template-columns: 200px 150px 130px;
+        column-gap: 10px;
+        row-gap: 10px;
+        align-items: center;
+        
+    }
+
+    .add-button, .delete-button{
+        background-color: rgb(55, 95, 4);
+        border: none;
+        color: white;
+        border-radius: 10px;
+        padding: 15px 15px;
+        cursor: pointer;
+
+    }
+
+    .delete-button{
+        background-color: rgb(135, 34, 34);
+    }
+
+    .list-input, .date{
+        font-size: 15px;
+        padding: 6px;
+    }
+    
+
+
+</style>
+<body>
+    <h1>To Do List</h1>
+
+    <div class="js-todo-grid todo-grid">
+        <input type="text" placeholder="Go to the gym..." class="js-list-input list-input" onkeydown="eventHandler(event)">
+        <input type="date" class="js-date date">
+        <button onclick="addList()" class="add-button">Add</button>
+        <div class="listElement"></div>
+    </div>
+    
+    
+    <script>
+        const todoList = [];
+
+        function addList(){
+            const inputElement = document.querySelector('.js-list-input');
+            const todoDate = document.querySelector('.js-date');
+            const todoInfo = {
+                name: inputElement.value,
+                date: todoDate.value,
+            };
+            todoList.push(todoInfo);
+
+            inputElement.value = '';
+            printList();
+    
+        }
+
+        function printList(){
+            const listParagraphe = document.querySelector('.listElement');
+            let todoListHTML = '';
+
+            for (let index = 0; index < todoList.length; index++) {
+                const todo = todoList[index];
+                const html = `
+                    <div>${todo.name}</div>
+                    <div>${todo.date}</div>
+                    <button onclick="
+                    todoList.splice(${index}, 1);
+                    printList();
+                    " class="delete-button">Delete</button>         
+                `;
+                todoListHTML += html;
+                
+            }
+            listParagraphe.innerHTML = todoListHTML;
+        }
+
+
+        function eventHandler(event){
+            if (event.key === 'Enter'){
+                addList();
+            }
+        }
+
+
+
+
+    </script>
+</body>
+</html>
